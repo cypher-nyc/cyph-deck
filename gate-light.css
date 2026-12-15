@@ -1,0 +1,109 @@
+/* ═══ CYPH — the light access gate ═══
+   The gate on white (Cash, 2026-12-13: "over a white background and be our
+   cyph wordmark"; 2026-12-15: the deck's gate is the same as
+   investors.cyph.city's). Loaded after base.css, it overrides only the look:
+   base.css keeps the overlay's place and the authed / retired rules, auth.js
+   the behaviour. The markup is the gate's words over the cyph wordmark (four
+   bullets), as index.html and cyph-web's investors page carry it.
+   One file for both: cyph-web/apps/web/deckGate.ts serves this file as
+   investors.cyph.city's /gate/investors.css. The values are the design
+   system's tokens (palette.paper, paperInk, paperInkMuted, paprika,
+   amaranth; spacing, radius, the type scale, the field and control heights),
+   written out because this page has no build. */
+#auth-gate {
+  background: #ffffff;
+  color: #0e0e10;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.auth-panel {
+  gap: 24px;
+}
+.auth-name {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.auth-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 0;
+}
+.auth-wordmark > span {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1;
+  text-transform: none;
+}
+#auth-form {
+  align-items: center;
+  gap: 8px;
+}
+#auth-input {
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, #0e0e10 6%, #ffffff);
+  color: #0e0e10;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+#auth-input::placeholder {
+  color: #5b5b60;
+  font-weight: 400;
+}
+#auth-input:focus {
+  border: none;
+  background: color-mix(in srgb, #0e0e10 6%, #ffffff);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #ec4e20;
+}
+#auth-form button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #0e0e10;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: lowercase;
+  box-shadow: 0 3px 0 #1e1e23;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+#auth-form button:hover {
+  background: color-mix(in srgb, #0e0e10 86%, #ffffff);
+}
+#auth-form button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #ec4e20, 0 3px 0 #1e1e23;
+}
+#auth-err {
+  color: #6d1a36;
+  font-size: 11px;
+  letter-spacing: normal;
+}
+@media (max-width: 520px) {
+  #auth-input {
+    font-size: 16px; /* the deck's: iOS Safari zooms a field under 16px */
+    padding: 0 12px;
+  }
+  #auth-form button {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}
