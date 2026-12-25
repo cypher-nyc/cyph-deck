@@ -106,7 +106,7 @@ const nav = [
   ["founders", 1],
   ["problem", 2],
   ["solution", 4],
-  ["close", 8],
+  ["close", 7],
 ]
   .map(([label, i]) => `          <button class="hud-nav-btn" onclick="goTo(${i})">${label}</button>`)
   .join('\n          <span class="hud-nav-sep">/</span>\n');

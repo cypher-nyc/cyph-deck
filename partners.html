@@ -53,6 +53,8 @@
     <!-- base.css is the reset + tokens + access gate: every device needs it,
          so it stays a plain link and the preload scanner can start it early. -->
     <link rel="stylesheet" href="base.css" />
+    <!-- the gate on white, as investors.cyph.city has it -->
+    <link rel="stylesheet" href="gate-light.css" />
 
     <!-- ═══ viewing-path router ═══
          The interactive deck is a fixed 1440x900 stage that deck.js scales to
@@ -135,7 +137,7 @@
           <span class="hud-nav-sep">/</span>
           <button class="hud-nav-btn" onclick="goTo(4)">solution</button>
           <span class="hud-nav-sep">/</span>
-          <button class="hud-nav-btn" onclick="goTo(8)">close</button>
+          <button class="hud-nav-btn" onclick="goTo(7)">close</button>
         </nav>
         <div class="hud-counter" id="hudCtr">01/08</div>
       </div>
@@ -1390,18 +1392,15 @@
 
     <div id="auth-gate" aria-label="access gate">
       <div class="auth-panel">
-        <!-- reuses the same station-sign element shown on s3 — same dark
-             placard, same C/Y/P/H route bullets — so the gate reads as
-             slide zero of the deck rather than a separate auth screen -->
-        <div class="station-sign auth-sign">
-          <div class="station-name">we're the new underground.</div>
-          <div class="station-bullets">
-            <span class="station-bullet paprika">C</span
-            ><span class="station-bullet cornflower">Y</span
-            ><span class="station-bullet amber">P</span
-            ><span class="station-bullet amaranth">H</span>
-          </div>
-        </div>
+        <!-- the light gate (gate-light.css), the same as investors.cyph.city's:
+             the gate's words over the cyph wordmark, its four bullets -->
+        <div class="auth-name">we're the new underground.</div>
+        <span class="auth-wordmark" role="img" aria-label="cyph"
+          ><span style="background-color: #ec4e20; color: #ffffff">C</span
+          ><span style="background-color: #608fe6; color: #ffffff">Y</span
+          ><span style="background-color: #fbaf00; color: #0e0e10">P</span
+          ><span style="background-color: #6d1a36; color: #ffffff">H</span></span
+        >
         <form id="auth-form" autocomplete="off">
           <input
             id="auth-input"
